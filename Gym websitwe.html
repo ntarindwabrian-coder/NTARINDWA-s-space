@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ntarindwa's Space | Premium Fitness – Kigali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+/* =============================================
+   NTARINDWA'S SPACE – Inline Stylesheet
+   King David Academy | Grade 11 IT Project
+   ============================================= */
+
+:root {
+  --accent: #f0b429;
+  --accent-dark: #d69e1a;
+  --bg: #0d0d0d;
+  --bg-alt: #141414;
+  --surface: #1a1a1a;
+  --surface2: #222222;
+  --text: #f0f0f0;
+  --text-muted: #999;
+  --border: #2a2a2a;
+  --nav-h: 70px;
+  --radius: 12px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --transition: 0.3s ease;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+body.light-mode {
+  --bg: #f5f5f0; --bg-alt: #ebebeb; --surface: #ffffff;
+  --surface2: #f0f0ea; --text: #111111; --text-muted: #666;
+  --border: #ddd; --shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.4s, color 0.4s; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* PAGE SYSTEM */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* UTILITIES */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-pad { padding: 80px 0; }
+.alt-bg { background: var(--bg-alt); }
+.accent { color: var(--accent); }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: 2px; margin-bottom: 12px; }
+.section-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+/* BUTTONS */
+.btn-primary { display: inline-block; background: var(--accent); color: #000; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 2px; padding: 14px 36px; border-radius: 4px; border: 2px solid var(--accent); transition: var(--transition); cursor: pointer; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); }
+.btn-outline { display: inline-block; background: transparent; color: var(--text); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 2px; padding: 14px 36px; border-radius: 4px; border: 2px solid var(--text); transition: var(--transition); cursor: pointer; }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn-sm { display: inline-block; background: var(--accent); color: #000; padding: 8px 20px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; transition: var(--transition); margin-top: 12px; cursor: pointer; }
+.btn-sm:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+/* THEME TOGGLE */
+.theme-toggle { position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); border: none; font-size: 1.4rem; cursor: pointer; z-index: 999; box-shadow: var(--shadow); transition: var(--transition); }
+.theme-toggle:hover { transform: scale(1.1) rotate(20deg); }
+
+/* NAVBAR */
+.navbar { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); background: rgba(13,13,13,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 1000; transition: background 0.4s; }
+body.light-mode .navbar { background: rgba(245,245,240,0.95); }
+.navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.nav-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 2px; cursor: pointer; }
+.logo-icon { font-size: 1.6rem; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links button { background: none; border: none; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); transition: var(--transition); cursor: pointer; position: relative; padding: 0; }
+.nav-links button::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s ease; }
+.nav-links button:hover, .nav-links button.active { color: var(--text); }
+.nav-links button:hover::after, .nav-links button.active::after { width: 100%; }
+.nav-cta { background: var(--accent) !important; color: #000 !important; padding: 10px 24px !important; border-radius: 4px; font-family: var(--font-display) !important; letter-spacing: 2px !important; }
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+
+/* HAMBURGER */
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 1001; }
+.hamburger span { display: block; width: 26px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 40px) 24px 80px; max-width: 1200px; margin: 0 auto; position: relative; overflow: hidden; }
+.hero-bg-text { position: absolute; top: 50%; right: -20px; transform: translateY(-50%); font-family: var(--font-display); font-size: clamp(120px, 20vw, 240px); color: rgba(240,180,41,0.04); pointer-events: none; letter-spacing: 10px; user-select: none; }
+.hero-tagline { font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 600; }
+.hero-title { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 7rem); line-height: 1; letter-spacing: 2px; margin-bottom: 24px; }
+.hero-desc { max-width: 520px; font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 48px; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); }
+.stat { text-align: left; }
+.stat-num { font-family: var(--font-display); font-size: 2.8rem; color: var(--accent); line-height: 1; }
+.stat p { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px; margin-top: 4px; }
+.scroll-indicator { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; animation: bounce 2s infinite; }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--text-muted), transparent); }
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+/* PAGE HERO */
+.page-hero { padding: calc(var(--nav-h) + 60px) 24px 60px; text-align: center; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+.page-hero-content h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 5rem); letter-spacing: 3px; }
+
+/* FEATURES */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 28px; transition: var(--transition); }
+.feature-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(240,180,41,0.1); }
+.feature-icon { font-size: 2.4rem; margin-bottom: 16px; }
+.feature-card h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 10px; }
+.feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* CAROUSEL */
+.carousel-wrapper { position: relative; border-radius: var(--radius); overflow: hidden; }
+.carousel-slide { display: none; }
+.carousel-slide.active { display: block; }
+.slide-placeholder { height: 400px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; }
+.gym1 { background: linear-gradient(135deg,#1a1a2e,#0f3460); color:#fff; }
+.gym2 { background: linear-gradient(135deg,#0d2818,#2d7a3a); color:#fff; }
+.gym3 { background: linear-gradient(135deg,#3d0000,#c0392b); color:#fff; }
+.gym4 { background: linear-gradient(135deg,#1a0a2e,#7b2d8b); color:#fff; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(240,180,41,0.9); color: #000; border: none; font-size: 2rem; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); z-index: 10; }
+.carousel-btn:hover { background: var(--accent); transform: translateY(-50%) scale(1.1); }
+.prev { left: 16px; } .next { right: 16px; }
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); cursor: pointer; transition: var(--transition); }
+.dot.active { background: var(--accent); transform: scale(1.3); }
+
+/* TESTIMONIALS */
+.testimonials { background: var(--bg-alt); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); }
+.testimonial-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.testimonial-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.7; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+.testimonial-author strong { display: block; font-size: 0.95rem; }
+.testimonial-author span { color: var(--text-muted); font-size: 0.8rem; }
+
+/* CTA BANNER */
+.cta-banner { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); padding: 80px 24px; text-align: center; }
+.cta-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); color: #000; letter-spacing: 2px; margin-bottom: 16px; }
+.cta-banner h2 .accent { color: #fff; }
+.cta-banner p { color: rgba(0,0,0,0.7); font-size: 1.1rem; margin-bottom: 36px; }
+.cta-banner .btn-primary { background: #000; border-color: #000; color: #fff; }
+
+/* FOOTER */
+.footer { background: #080808; padding: 60px 0 0; border-top: 1px solid var(--border); }
+body.light-mode .footer { background: #1a1a1a; color: #f0f0f0; }
+body.light-mode .footer p, body.light-mode .footer a { color: #aaa; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; padding-bottom: 48px; }
+.footer-brand .logo { margin-bottom: 16px; }
+.footer-brand p { color: var(--text-muted); font-size: 0.9rem; max-width: 240px; }
+.footer h4 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 2px; color: var(--accent); margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links button { background: none; border: none; color: var(--text-muted); font-family: var(--font-body); font-size: 0.9rem; text-align: left; cursor: pointer; transition: var(--transition); padding: 0; }
+.footer-links button:hover { color: var(--accent); padding-left: 6px; }
+.footer-contact p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table td { padding: 4px 8px; font-size: 0.85rem; color: var(--text-muted); }
+.hours-table td:first-child { font-weight: 600; color: var(--text); }
+.footer-bottom { border-top: 1px solid var(--border); padding: 20px 24px; text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+
+/* ABOUT PAGE */
+.mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.mission-text h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 2px; margin-bottom: 20px; }
+.mission-text p { color: var(--text-muted); margin-bottom: 16px; line-height: 1.8; }
+.mission-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.mission-list li { color: var(--text); font-size: 0.95rem; }
+.mission-visual { display: flex; justify-content: center; }
+.mission-placeholder { width: 100%; max-width: 400px; aspect-ratio: 1; background: linear-gradient(135deg, var(--surface) 0%, var(--accent) 100%); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-size: 5rem; }
+.mission-placeholder p { font-family: var(--font-display); font-size: 1.2rem; color: #000; letter-spacing: 2px; }
+.values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.value-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 24px; transition: var(--transition); }
+.value-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.value-num { font-family: var(--font-display); font-size: 3rem; color: var(--accent); opacity: 0.4; line-height: 1; margin-bottom: 12px; }
+.value-card h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 10px; }
+.value-card p { color: var(--text-muted); font-size: 0.9rem; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.team-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 24px; text-align: center; transition: var(--transition); }
+.team-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: var(--shadow); }
+.team-avatar { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 700; }
+.team-card h3 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 1px; margin-bottom: 4px; }
+.team-role { color: var(--accent); font-size: 0.8rem; letter-spacing: 1px; font-weight: 600; text-transform: uppercase; }
+.team-card p { color: var(--text-muted); font-size: 0.85rem; margin-top: 12px; line-height: 1.6; }
+
+/* SERVICES PAGE */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
+.service-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: var(--shadow); }
+.service-img { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+.s1{background:linear-gradient(135deg,#1a1a2e,#0f3460);} .s2{background:linear-gradient(135deg,#3d0000,#c0392b);} .s3{background:linear-gradient(135deg,#1a0a2e,#7b2d8b);} .s4{background:linear-gradient(135deg,#0d2818,#2d7a3a);} .s5{background:linear-gradient(135deg,#1a2a0d,#4a7a1a);} .s6{background:linear-gradient(135deg,#0d1a2a,#1a4d6e);}
+.service-body { padding: 24px; }
+.service-body h3 { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 1px; margin-bottom: 10px; }
+.service-body p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+.service-body ul { display: flex; flex-direction: column; gap: 6px; }
+.service-body li { color: var(--text-muted); font-size: 0.85rem; }
+
+/* PRICING */
+.pricing-toggle { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 48px; }
+.toggle-label { font-weight: 600; font-size: 1rem; color: var(--text-muted); transition: var(--transition); }
+.toggle-label.active-label { color: var(--text); }
+.badge { background: var(--accent); color: #000; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 6px; }
+.toggle-switch { position: relative; display: inline-block; width: 52px; height: 28px; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.slider-pill { position: absolute; cursor: pointer; inset: 0; background: var(--surface); border: 2px solid var(--border); border-radius: 28px; transition: var(--transition); }
+.slider-pill::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: var(--accent); border-radius: 50%; transition: var(--transition); }
+.toggle-switch input:checked + .slider-pill::before { transform: translateX(24px); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: center; }
+.plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 28px; position: relative; transition: var(--transition); }
+.plan-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.featured-plan { border-color: var(--accent); background: var(--surface2); transform: scale(1.04); box-shadow: 0 12px 40px rgba(240,180,41,0.2); }
+.featured-plan:hover { transform: scale(1.04) translateY(-4px); }
+.plan-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #000; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; padding: 4px 16px; border-radius: 20px; }
+.plan-header { margin-bottom: 24px; }
+.plan-header h3 { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 12px; }
+.plan-price { display: flex; align-items: flex-end; gap: 4px; }
+.currency { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
+.amount { font-family: var(--font-display); font-size: 2.8rem; color: var(--accent); line-height: 1; }
+.period { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+.plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.plan-features li { font-size: 0.9rem; color: var(--text-muted); }
+.plan-btn { display: block; text-align: center; }
+
+/* SCHEDULE TABLE */
+.table-wrapper { overflow-x: auto; border-radius: var(--radius); }
+.schedule-table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 600px; }
+.schedule-table th, .schedule-table td { padding: 14px 16px; text-align: center; border: 1px solid var(--border); font-size: 0.85rem; }
+.schedule-table th { background: var(--accent); color: #000; font-family: var(--font-display); letter-spacing: 1px; }
+.class-cell { font-weight: 700; }
+.hiit { background: rgba(192,57,43,0.15); color: #e74c3c; }
+.yoga { background: rgba(39,174,96,0.15); color: #27ae60; }
+.boxing { background: rgba(142,68,173,0.15); color: #8e44ad; }
+.strength { background: rgba(240,180,41,0.15); color: var(--accent); }
+
+/* CONTACT PAGE */
+.contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: start; }
+.contact-form-wrap h2 { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 2px; margin-bottom: 8px; }
+.contact-form-wrap > p { color: var(--text-muted); margin-bottom: 32px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 20px; }
+.form-group label { font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; color: var(--text-muted); }
+.form-group input, .form-group select, .form-group textarea { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; color: var(--text); font-family: var(--font-body); font-size: 0.95rem; transition: var(--transition); outline: none; appearance: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240,180,41,0.15); }
+.form-group input.error-field, .form-group select.error-field, .form-group textarea.error-field { border-color: #e74c3c; }
+.error-msg { color: #e74c3c; font-size: 0.8rem; margin-top: 4px; min-height: 18px; }
+.checkbox-group { flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.checkbox-label { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 0.9rem; color: var(--text-muted); }
+.checkbox-label input[type="checkbox"] { display: none; }
+.checkmark { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 4px; background: var(--surface); flex-shrink: 0; transition: var(--transition); position: relative; }
+.checkbox-label input:checked + .checkmark { background: var(--accent); border-color: var(--accent); }
+.checkbox-label input:checked + .checkmark::after { content: '✓'; position: absolute; top: -1px; left: 2px; color: #000; font-size: 0.85rem; font-weight: 700; }
+.form-submit { width: 100%; padding: 16px; font-size: 1.1rem; cursor: pointer; border: none; }
+.form-success { display: none; text-align: center; padding: 48px 24px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); }
+.success-icon { font-size: 3rem; margin-bottom: 16px; }
+.form-success h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; margin-bottom: 12px; }
+.form-success p { color: var(--text-muted); margin-bottom: 24px; }
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: var(--transition); }
+.info-card:hover { border-color: var(--accent); }
+.info-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.info-card h4 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 2px; color: var(--accent); margin-bottom: 8px; }
+.info-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+.social-links { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.social-btn { display: inline-block; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 16px; font-size: 0.85rem; transition: var(--transition); color: var(--text-muted); cursor: pointer; }
+.social-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* SCROLL REVEAL */
+.scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .featured-plan { transform: scale(1); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 28px; }
+  .mission-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+}
+@media (max-width: 768px) {
+  :root { --nav-h: 64px; }
+  .section-pad { padding: 56px 0; }
+  .hamburger { display: flex; }
+  .nav-links { position: fixed; top: var(--nav-h); left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-direction: column; align-items: flex-start; gap: 0; padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+  .nav-links.open { max-height: 400px; padding: 16px 0; }
+  .nav-links button { padding: 14px 24px; width: 100%; border-bottom: 1px solid var(--border); text-align: left; }
+  .nav-links button::after { display: none; }
+  .nav-cta { margin: 16px 24px 8px !important; width: calc(100% - 48px) !important; text-align: center !important; }
+  .features-grid, .values-grid, .team-grid, .services-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .hero-buttons { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: 3rem; }
+  .page-hero-content h1 { font-size: 2.5rem; }
+  .cta-banner h2 { font-size: 2rem; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo" onclick="showPage('home')">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">NTARINDWA'S <span class="accent">SPACE</span></span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <button onclick="showPage('home')" class="active" id="nav-home">Home</button>
+        <button onclick="showPage('about')" id="nav-about">About</button>
+        <button onclick="showPage('services')" id="nav-services">Services</button>
+        <button onclick="showPage('contact')" id="nav-contact">Contact</button>
+        <button onclick="showPage('contact')" class="nav-cta">Join Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <div class="page active" id="page-home">
+
+    <section class="hero" id="hero">
+      <div class="hero-bg-text">POWER</div>
+      <div class="hero-content">
+        <p class="hero-tagline scroll-reveal">Premium Fitness · Kigali, Rwanda</p>
+        <h1 class="hero-title scroll-reveal">FORGE YOUR<br><span class="accent">BEST SELF</span><br>HERE.</h1>
+        <p class="hero-desc scroll-reveal">Elite training. Expert coaching. A community that pushes you further than you thought possible.</p>
+        <div class="hero-buttons scroll-reveal">
+          <button class="btn-primary" onclick="showPage('services')">Explore Plans</button>
+          <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="500">0</span><span>+</span><p>Members</p></div>
+        <div class="stat"><span class="stat-num" data-target="12">0</span><span>+</span><p>Expert Coaches</p></div>
+        <div class="stat"><span class="stat-num" data-target="8">0</span><span></span><p>Years Strong</p></div>
+      </div>
+      <div class="scroll-indicator"><span>Scroll Down</span><div class="scroll-line"></div></div>
+    </section>
+
+    <section class="features section-pad">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <h2>WHY CHOOSE <span class="accent">NTARINDWA'S SPACE</span></h2>
+          <p>We're not just a gym — we're a transformation hub.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card scroll-reveal"><div class="feature-icon">🏋️</div><h3>World-Class Equipment</h3><p>Latest machines, free weights, and functional zones for every training style.</p></div>
+          <div class="feature-card scroll-reveal"><div class="feature-icon">🧠</div><h3>Expert Coaches</h3><p>Certified trainers with international experience, dedicated to your goals.</p></div>
+          <div class="feature-card scroll-reveal"><div class="feature-icon">🔥</div><h3>Group Classes</h3><p>HIIT, Yoga, Boxing, Zumba — 30+ classes weekly for all fitness levels.</p></div>
+          <div class="feature-card scroll-reveal"><div class="feature-icon">🥗</div><h3>Nutrition Guidance</h3><p>Personalised meal plans and supplement advice from our nutrition experts.</p></div>
+          <div class="feature-card scroll-reveal"><div class="feature-icon">📱</div><h3>Member App</h3><p>Track workouts, book classes, and view your progress from anywhere.</p></div>
+          <div class="feature-card scroll-reveal"><div class="feature-icon">🌍</div><h3>Community</h3><p>A vibrant, inclusive community of motivated people pushing limits together.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="carousel-section section-pad">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>INSIDE THE <span class="accent">SPACE</span></h2></div>
+        <div class="carousel-wrapper">
+          <div class="carousel" id="carousel">
+            <div class="carousel-slide active"><div class="slide-placeholder gym1"><span>💪 Weight Training Zone</span></div></div>
+            <div class="carousel-slide"><div class="slide-placeholder gym2"><span>🧘 Yoga & Wellness Studio</span></div></div>
+            <div class="carousel-slide"><div class="slide-placeholder gym3"><span>🥊 Boxing & Cardio Arena</span></div></div>
+            <div class="carousel-slide"><div class="slide-placeholder gym4"><span>🏃 Functional Training Area</span></div></div>
+          </div>
+          <button class="carousel-btn prev" id="prevBtn">&#8249;</button>
+          <button class="carousel-btn next" id="nextBtn">&#8250;</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials section-pad">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>WHAT MEMBERS <span class="accent">SAY</span></h2></div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card scroll-reveal"><p>"Ntarindwa's Space completely changed my life. In 6 months I lost 20kg and gained confidence I never had."</p><div class="testimonial-author"><div class="author-avatar">AM</div><div><strong>Amina Mukamana</strong><span>Member since 2022</span></div></div></div>
+          <div class="testimonial-card scroll-reveal"><p>"The coaches here are incredible. They truly care about your progress, not just your membership fee."</p><div class="testimonial-author"><div class="author-avatar">JK</div><div><strong>Jean Kanyarwanda</strong><span>Member since 2021</span></div></div></div>
+          <div class="testimonial-card scroll-reveal"><p>"Best gym in Kigali, hands down. The equipment is top-notch and the community energy is unmatched."</p><div class="testimonial-author"><div class="author-avatar">GU</div><div><strong>Grace Uwimana</strong><span>Member since 2023</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container">
+        <h2 class="scroll-reveal">READY TO START YOUR <span class="accent">JOURNEY?</span></h2>
+        <p class="scroll-reveal">First week FREE for new members. No contracts. No excuses.</p>
+        <button class="btn-primary scroll-reveal" onclick="showPage('contact')">Get Started Today</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand"><div class="logo" onclick="showPage('home')"><span class="logo-icon">⚡</span><span class="logo-text">NTARINDWA'S <span class="accent">SPACE</span></span></div><p>Kigali's premier fitness destination. Where strength meets community.</p></div>
+        <div class="footer-links"><h4>Navigate</h4><button onclick="showPage('home')">Home</button><button onclick="showPage('about')">About</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📍 KG 15 Ave, Kigali, Rwanda</p><p>📞 +250 788 000 000</p><p>✉️ info@ntarindwaspace.rw</p></div>
+        <div class="footer-hours"><h4>Opening Hours</h4><table class="hours-table"><tr><td>Mon – Fri</td><td>5:00 AM – 10:00 PM</td></tr><tr><td>Saturday</td><td>6:00 AM – 8:00 PM</td></tr><tr><td>Sunday</td><td>7:00 AM – 6:00 PM</td></tr></table></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 Ntarindwa's Space. All rights reserved.</p></div>
+    </footer>
+  </div><!-- end page-home -->
+
+
+  <!-- ===================== ABOUT PAGE ===================== -->
+  <div class="page" id="page-about">
+    <section class="page-hero"><div class="page-hero-content"><p class="hero-tagline">Our Story</p><h1>ABOUT <span class="accent">US</span></h1></div></section>
+
+    <section class="mission section-pad">
+      <div class="container mission-grid">
+        <div class="mission-text scroll-reveal">
+          <h2>OUR <span class="accent">MISSION</span></h2>
+          <p>At Ntarindwa's Space, we believe every person holds extraordinary potential. Our mission is to unlock that potential through world-class fitness, expert guidance, and a community that lifts each other higher.</p>
+          <p>We are not just a gym. We are a movement — forged in Kigali, built for Africa's next generation of peak performers.</p>
+          <ul class="mission-list">
+            <li>✅ Inclusive fitness for all ages and levels</li>
+            <li>✅ Certified, internationally trained coaches</li>
+            <li>✅ Science-backed training programmes</li>
+            <li>✅ Affordable premium fitness in Rwanda</li>
+          </ul>
+        </div>
+        <div class="mission-visual scroll-reveal"><div class="mission-placeholder"><span>💪</span><p>Strength. Discipline. Community.</p></div></div>
+      </div>
+    </section>
+
+    <section class="values section-pad alt-bg">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>OUR <span class="accent">VALUES</span></h2></div>
+        <div class="values-grid">
+          <div class="value-card scroll-reveal"><div class="value-num">01</div><h3>Discipline</h3><p>We show up every day, even when it's hard. Discipline is the foundation of every transformation.</p></div>
+          <div class="value-card scroll-reveal"><div class="value-num">02</div><h3>Excellence</h3><p>Mediocrity has no place here. We pursue excellence in coaching, facilities, and member experience.</p></div>
+          <div class="value-card scroll-reveal"><div class="value-num">03</div><h3>Community</h3><p>Your gains are our gains. We celebrate every milestone together, as a family.</p></div>
+          <div class="value-card scroll-reveal"><div class="value-num">04</div><h3>Integrity</h3><p>Honest coaching, fair pricing, and transparent relationships with every member.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team section-pad">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>MEET THE <span class="accent">TEAM</span></h2><p>The experts behind your transformation</p></div>
+        <div class="team-grid">
+          <article class="team-card scroll-reveal"><div class="team-avatar" style="background:var(--accent);">NB</div><h3>Coach Ntarindwa</h3><span class="team-role">Founder & Head Coach</span><p>10+ years in elite sports conditioning. Former national athletics coach. Certified by NSCA.</p></article>
+          <article class="team-card scroll-reveal"><div class="team-avatar" style="background:#e74c3c;">NK</div><h3>Kenedy</h3><span class="team-role">Nutrition Specialist</span><p>Registered dietitian with a focus on sports performance and body recomposition.</p></article>
+          <article class="team-card scroll-reveal"><div class="team-avatar" style="background:#27ae60;">NY</div><h3>Niyonzima Yaxa</h3><span class="team-role">Strength & Conditioning</span><p>Specialises in powerlifting, hypertrophy training, and injury rehabilitation programmes.</p></article>
+          <article class="team-card scroll-reveal"><div class="team-avatar" style="background:#8e44ad;">NJ</div><h3>Ntare Jackson</h3><span class="team-role">Yoga & Wellness Coach</span><p>500-hour RYT certified. Blends traditional yoga with modern mindfulness for full-body wellness.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand"><div class="logo" onclick="showPage('home')"><span class="logo-icon">⚡</span><span class="logo-text">NTARINDWA'S <span class="accent">SPACE</span></span></div><p>Kigali's premier fitness destination.</p></div>
+        <div class="footer-links"><h4>Navigate</h4><button onclick="showPage('home')">Home</button><button onclick="showPage('about')">About</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📍 KG 15 Ave, Kigali, Rwanda</p><p>📞 +250 793 216 910</p><p>✉️ ntarindwabrian@gmail.com></div>
+        <div class="footer-hours"><h4>Opening Hours</h4><table class="hours-table"><tr><td>Mon – Fri</td><td>5:00 AM – 10:00 PM</td></tr><tr><td>Saturday</td><td>6:00 AM – 8:00 PM</td></tr><tr><td>Sunday</td><td>7:00 AM – 6:00 PM</td></tr></table></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 Ntarindwa's Space. All rights reserved.</p></div>
+    </footer>
+  </div><!-- end page-about -->
+
+
+  <!-- ===================== SERVICES PAGE ===================== -->
+  <div class="page" id="page-services">
+    <section class="page-hero"><div class="page-hero-content"><p class="hero-tagline">What We Offer</p><h1>SERVICES & <span class="accent">PLANS</span></h1></div></section>
+
+    <section class="services-section section-pad">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>OUR <span class="accent">PROGRAMMES</span></h2><p>Choose the training path that fits your goals</p></div>
+        <div class="services-grid">
+          <div class="service-card scroll-reveal"><div class="service-img s1"><span>🏋️‍♂️</span></div><div class="service-body"><h3>Strength Training</h3><p>Progressive overload programmes for muscle building and powerlifting.</p><ul><li>Free weights & machine zones</li><li>Personalised lifting plans</li><li>1-on-1 coach guidance</li></ul><button class="btn-sm" onclick="showPage('contact')">Enquire</button></div></div>
+          <div class="service-card scroll-reveal"><div class="service-img s2"><span>🔥</span></div><div class="service-body"><h3>HIIT & Cardio</h3><p>High-intensity intervals designed to torch fat and boost endurance.</p><ul><li>30–45 min group sessions</li><li>Cardio machines & circuits</li><li>All fitness levels welcome</li></ul><button class="btn-sm" onclick="showPage('contact')">Enquire</button></div></div>
+          <div class="service-card scroll-reveal"><div class="service-img s3"><span>🥊</span></div><div class="service-body"><h3>Boxing & Combat</h3><p>Build discipline, coordination, and explosive power.</p><ul><li>Beginner to advanced classes</li><li>Sparring sessions available</li><li>Full boxing ring & equipment</li></ul><button class="btn-sm" onclick="showPage('contact')">Enquire</button></div></div>
+          <div class="service-card scroll-reveal"><div class="service-img s4"><span>🧘</span></div><div class="service-body"><h3>Yoga & Wellness</h3><p>Restore balance, flexibility, and mental clarity.</p><ul><li>Hatha, Vinyasa & Yin yoga</li><li>Meditation & breathing work</li><li>Recovery-focused classes</li></ul><button class="btn-sm" onclick="showPage('contact')">Enquire</button></div></div>
+          <div class="service-card scroll-reveal"><div class="service-img s5"><span>🥗</span></div><div class="service-body"><h3>Nutrition Coaching</h3><p>Personalised meal planning backed by registered dietitians.</p><ul><li>Body composition analysis</li><li>Customised meal plans</li><li>Weekly check-ins</li></ul><button class="btn-sm" onclick="showPage('contact')">Enquire</button></div></div>
+          <div class="service-card scroll-reveal"><div class="service-img s6"><span>🏃</span></div><div class="service-body"><h3>Personal Training</h3><p>One-on-one sessions designed around your specific goals.</p><ul><li>100% personalised programme</li><li>Flexible scheduling</li><li>Progress tracking app</li></ul><button class="btn-sm" onclick="showPage('contact')">Enquire</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing section-pad alt-bg">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>MEMBERSHIP <span class="accent">PLANS</span></h2><p>Transparent pricing. No hidden fees.</p></div>
+        <div class="pricing-toggle scroll-reveal">
+          <span id="monthlyLabel" class="toggle-label active-label">Monthly</span>
+          <label class="toggle-switch"><input type="checkbox" id="pricingToggle" /><span class="slider-pill"></span></label>
+          <span id="annualLabel" class="toggle-label">Annual <span class="badge">Save 20%</span></span>
+        </div>
+        <div class="pricing-grid">
+          <div class="plan-card scroll-reveal">
+            <div class="plan-header"><h3>STARTER</h3><div class="plan-price"><span class="currency">RWF</span><span class="amount" data-monthly="25,000" data-annual="20,000">25,000</span><span class="period">/month</span></div></div>
+            <ul class="plan-features"><li>✅ Gym access (6 AM – 8 PM)</li><li>✅ 4 group classes/month</li><li>✅ Locker access</li><li>❌ Personal trainer sessions</li><li>❌ Nutrition coaching</li></ul>
+            <button class="btn-outline plan-btn" onclick="showPage('contact')">Get Started</button>
+          </div>
+          <div class="plan-card featured-plan scroll-reveal">
+            <div class="plan-badge">MOST POPULAR</div>
+            <div class="plan-header"><h3>PRO</h3><div class="plan-price"><span class="currency">RWF</span><span class="amount" data-monthly="45,000" data-annual="36,000">45,000</span><span class="period">/month</span></div></div>
+            <ul class="plan-features"><li>✅ Unlimited gym access</li><li>✅ Unlimited group classes</li><li>✅ 2 PT sessions/month</li><li>✅ Nutrition guidance</li><li>❌ Dedicated coach</li></ul>
+            <button class="btn-primary plan-btn" onclick="showPage('contact')">Get Started</button>
+          </div>
+          <div class="plan-card scroll-reveal">
+            <div class="plan-header"><h3>ELITE</h3><div class="plan-price"><span class="currency">RWF</span><span class="amount" data-monthly="75,000" data-annual="60,000">75,000</span><span class="period">/month</span></div></div>
+            <ul class="plan-features"><li>✅ Unlimited gym access</li><li>✅ Unlimited group classes</li><li>✅ 8 PT sessions/month</li><li>✅ Full nutrition coaching</li><li>✅ Dedicated personal coach</li></ul>
+            <button class="btn-outline plan-btn" onclick="showPage('contact')">Get Started</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule section-pad">
+      <div class="container">
+        <div class="section-header scroll-reveal"><h2>WEEKLY <span class="accent">SCHEDULE</span></h2><p>Find your class — something for every day</p></div>
+        <div class="table-wrapper scroll-reveal">
+          <table class="schedule-table">
+            <thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead>
+            <tbody>
+              <tr><td>6:00 AM</td><td class="class-cell hiit">HIIT</td><td class="class-cell yoga">Yoga</td><td class="class-cell hiit">HIIT</td><td class="class-cell yoga">Yoga</td><td class="class-cell hiit">HIIT</td><td class="class-cell strength">Strength</td></tr>
+              <tr><td>9:00 AM</td><td class="class-cell strength">Strength</td><td class="class-cell boxing">Boxing</td><td class="class-cell strength">Strength</td><td class="class-cell boxing">Boxing</td><td class="class-cell strength">Strength</td><td class="class-cell yoga">Yoga</td></tr>
+              <tr><td>12:00 PM</td><td class="class-cell yoga">Yoga</td><td class="class-cell hiit">HIIT</td><td class="class-cell boxing">Boxing</td><td class="class-cell hiit">HIIT</td><td class="class-cell yoga">Yoga</td><td class="class-cell boxing">Boxing</td></tr>
+              <tr><td>5:00 PM</td><td class="class-cell boxing">Boxing</td><td class="class-cell strength">Strength</td><td class="class-cell yoga">Yoga</td><td class="class-cell strength">Strength</td><td class="class-cell boxing">Boxing</td><td class="class-cell hiit">HIIT</td></tr>
+              <tr><td>7:00 PM</td><td class="class-cell hiit">HIIT</td><td class="class-cell yoga">Yoga</td><td class="class-cell strength">Strength</td><td class="class-cell yoga">Yoga</td><td class="class-cell strength">Strength</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand"><div class="logo" onclick="showPage('home')"><span class="logo-icon">⚡</span><span class="logo-text">NTARINDWA'S <span class="accent">SPACE</span></span></div><p>Kigali's premier fitness destination.</p></div>
+        <div class="footer-links"><h4>Navigate</h4><button onclick="showPage('home')">Home</button><button onclick="showPage('about')">About</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📍 KG 15 Ave, Kigali, Rwanda</p><p>📞 +250 793 216 910</p><p>✉️ ntarindwabrian@gmail.com/p></div>
+        <div class="footer-hours"><h4>Opening Hours</h4><table class="hours-table"><tr><td>Mon – Fri</td><td>5:00 AM – 10:00 PM</td></tr><tr><td>Saturday</td><td>6:00 AM – 8:00 PM</td></tr><tr><td>Sunday</td><td>7:00 AM – 6:00 PM</td></tr></table></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 Ntarindwa's Space. All rights reserved.</p></div>
+    </footer>
+  </div><!-- end page-services -->
+
+
+  <!-- ===================== CONTACT PAGE ===================== -->
+  <div class="page" id="page-contact">
+    <section class="page-hero"><div class="page-hero-content"><p class="hero-tagline">Get In Touch</p><h1>CONTACT <span class="accent">US</span></h1></div></section>
+
+    <section class="contact-section section-pad">
+      <div class="container contact-grid">
+        <div class="contact-form-wrap scroll-reveal">
+          <h2>SEND US A <span class="accent">MESSAGE</span></h2>
+          <p>Have questions about membership, classes, or training? We'd love to hear from you.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="firstName">First Name *</label><input type="text" id="firstName" name="firstName" placeholder="e.g. Amina" /><span class="error-msg" id="firstNameError"></span></div>
+              <div class="form-group"><label for="lastName">Last Name *</label><input type="text" id="lastName" name="lastName" placeholder="e.g. Mukamana" /><span class="error-msg" id="lastNameError"></span></div>
+            </div>
+            <div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" name="email" placeholder="you@example.com" /><span class="error-msg" id="emailError"></span></div>
+            <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+250 788 000 000" /><span class="error-msg" id="phoneError"></span></div>
+            <div class="form-group">
+              <label for="interest">I'm Interested In *</label>
+              <select id="interest" name="interest"><option value="">— Select an option —</option><option value="membership">Gym Membership</option><option value="personal-training">Personal Training</option><option value="group-classes">Group Classes</option><option value="nutrition">Nutrition Coaching</option><option value="other">Other</option></select>
+              <span class="error-msg" id="interestError"></span>
+            </div>
+            <div class="form-group"><label for="message">Your Message *</label><textarea id="message" name="message" rows="5" placeholder="Tell us about your fitness goals..."></textarea><span class="error-msg" id="messageError"></span></div>
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="agreeTerms" name="agreeTerms" /><span class="checkmark"></span>I agree to be contacted by Ntarindwa's Space</label>
+              <span class="error-msg" id="agreeError"></span>
+            </div>
+            <button type="submit" class="btn-primary form-submit">Send Message 🚀</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. Our team will contact you within 24 hours.</p>
+            <button class="btn-outline" onclick="resetForm()">Send Another Message</button>
+          </div>
+        </div>
+        <div class="contact-info scroll-reveal">
+          <div class="info-card"><div class="info-icon">📍</div><h4>Visit Us</h4><p>KG 15 Ave, Kimironko<br>Kigali, Rwanda</p></div>
+          <div class="info-card"><div class="info-icon">📞</div><h4>Call Us</h4><p>+250 780 148 499<br>+250 780 612 431</p></div>
+          <div class="info-card"><div class="info-icon">✉️</div><h4>Email Us</h4><p>ntarindwabrian@gmail.com<br>yvesntarindwa@gmail.com</p></div>
+          <div class="info-card"><div class="info-icon">🕐</div><h4>Opening Hours</h4><table class="hours-table"><tr><td>Mon – Fri</td><td>5:00 AM – 10:00 PM</td></tr><tr><td>Saturday</td><td>6:00 AM – 8:00 PM</td></tr><tr><td>Sunday</td><td>7:00 AM – 6:00 PM</td></tr></table></div>
+          <div class="info-card social-card"><h4>Follow Us</h4><div class="social-links"><span class="social-btn">📘 Facebook</span><span class="social-btn">📸 Instagram</span><span class="social-btn">▶️ YouTube</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand"><div class="logo" onclick="showPage('home')"><span class="logo-icon">⚡</span><span class="logo-text">NTARINDWA'S <span class="accent">SPACE</span></span></div><p>Kigali's premier fitness destination.</p></div>
+        <div class="footer-links"><h4>Navigate</h4><button onclick="showPage('home')">Home</button><button onclick="showPage('about')">About</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📍 KG 15 Ave, Kigali, Rwanda</p><p>📞 +250 793 216 910</p><p>✉️ info@ntarindwaspace.rw</p></div>
+        <div class="footer-hours"><h4>Opening Hours</h4><table class="hours-table"><tr><td>Mon – Fri</td><td>5:00 AM – 10:00 PM</td></tr><tr><td>Saturday</td><td>6:00 AM – 8:00 PM</td></tr><tr><td>Sunday</td><td>7:00 AM – 6:00 PM</td></tr></table></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 Ntarindwa's Space. All rights reserved.</p></div>
+    </footer>
+  </div><!-- end page-contact -->
+
+
+  <script>
+/* =============================================
+   NTARINDWA'S SPACE – Inline JavaScript
+   King David Academy | Grade 11 IT Project
+   =============================================
+   JS Features:
+   1. Single-page navigation (showPage)
+   2. Mobile hamburger menu
+   3. Sticky navbar on scroll
+   4. Dark / Light mode (localStorage)
+   5. Image carousel + auto-play + dots + touch swipe
+   6. Scroll reveal animations (IntersectionObserver)
+   7. Animated number counters
+   8. Contact form validation
+   9. Pricing toggle (monthly ↔ annual)
+   ============================================= */
+
+/* ---- 1. SINGLE-PAGE NAVIGATION ---- */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+
+  // Update active nav button
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  const navBtn = document.getElementById('nav-' + name);
+  if (navBtn) navBtn.classList.add('active');
+
+  // Close mobile nav
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Re-trigger scroll reveals on new page
+  setTimeout(triggerReveal, 100);
+
+  // Re-init carousel if on home
+  if (name === 'home') {
+    setTimeout(initCarousel, 150);
+    setTimeout(initCounters, 150);
+  }
+}
+
+/* ---- 2. HAMBURGER MENU ---- */
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+});
+document.addEventListener('click', (e) => {
+  if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('open');
+  }
+});
+
+/* ---- 3. STICKY NAVBAR ---- */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ---- 4. DARK / LIGHT MODE ---- */
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('nsTheme');
+if (savedTheme === 'light') {
+  document.body.classList.add('light-mode');
+  themeToggle.textContent = '☀️';
+}
+themeToggle.addEventListener('click', () => {
+  const isLight = document.body.classList.toggle('light-mode');
+  themeToggle.textContent = isLight ? '☀️' : '🌙';
+  localStorage.setItem('nsTheme', isLight ? 'light' : 'dark');
+});
+
+/* ---- 5. IMAGE CAROUSEL ---- */
+let carouselTimer = null;
+function initCarousel() {
+  const carousel = document.getElementById('carousel');
+  const dotsContainer = document.getElementById('carouselDots');
+  if (!carousel || !dotsContainer) return;
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  let current = 0;
+  dotsContainer.innerHTML = '';
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function updateDots() {
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  function goTo(i) {
+    slides[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    updateDots();
+  }
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  if (prevBtn) prevBtn.onclick = () => { clearInterval(carouselTimer); goTo(current - 1); startAuto(); };
+  if (nextBtn) nextBtn.onclick = () => { clearInterval(carouselTimer); goTo(current + 1); startAuto(); };
+
+  // Touch swipe
+  let touchX = 0;
+  carousel.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  carousel.addEventListener('touchend', e => {
+    const d = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 50) { clearInterval(carouselTimer); d > 0 ? goTo(current + 1) : goTo(current - 1); startAuto(); }
+  });
+
+  function startAuto() { clearInterval(carouselTimer); carouselTimer = setInterval(() => goTo(current + 1), 4000); }
+  startAuto();
+}
+
+/* ---- 6. SCROLL REVEAL (IntersectionObserver) ---- */
+function triggerReveal() {
+  const activePage = document.querySelector('.page.active');
+  if (!activePage) return;
+  const elements = activePage.querySelectorAll('.scroll-reveal:not(.revealed)');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const parent = entry.target.parentElement;
+        const gridParent = parent && parent.matches('.features-grid,.team-grid,.values-grid,.services-grid,.pricing-grid,.testimonials-grid');
+        const delay = gridParent ? Array.from(parent.children).indexOf(entry.target) * 100 : 0;
+        setTimeout(() => entry.target.classList.add('revealed'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  elements.forEach(el => observer.observe(el));
+}
+
+/* ---- 7. ANIMATED COUNTERS ---- */
+function initCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    el.textContent = '0';
+    const target = parseInt(el.getAttribute('data-target'), 10);
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          let cur = 0;
+          const step = target / (1800 / 16);
+          const t = setInterval(() => {
+            cur += step;
+            if (cur >= target) { el.textContent = target; clearInterval(t); }
+            else { el.textContent = Math.floor(cur); }
+          }, 16);
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    obs.observe(el);
+  });
+}
+
+/* ---- 8. CONTACT FORM VALIDATION ---- */
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+
+function showError(id, msg) {
+  const e = document.getElementById(id + 'Error');
+  const f = document.getElementById(id);
+  if (e) e.textContent = msg;
+  if (f) f.classList.add('error-field');
+}
+function clearError(id) {
+  const e = document.getElementById(id + 'Error');
+  const f = document.getElementById(id);
+  if (e) e.textContent = '';
+  if (f) f.classList.remove('error-field');
+}
+
+['firstName','lastName','email','phone','interest','message'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', () => clearError(id));
+});
+
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  let valid = true;
+
+  const fn = document.getElementById('firstName').value.trim();
+  if (!fn || fn.length < 2) { showError('firstName', fn ? 'Min 2 characters.' : 'First name is required.'); valid = false; } else clearError('firstName');
+
+  const ln = document.getElementById('lastName').value.trim();
+  if (!ln) { showError('lastName', 'Last name is required.'); valid = false; } else clearError('lastName');
+
+  const em = document.getElementById('email').value.trim();
+  if (!em) { showError('email', 'Email is required.'); valid = false; }
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showError('email', 'Enter a valid email.'); valid = false; }
+  else clearError('email');
+
+  const ph = document.getElementById('phone').value.trim();
+  if (ph && !/^[+\d\s\-()]{7,15}$/.test(ph)) { showError('phone', 'Enter a valid phone number.'); valid = false; } else clearError('phone');
+
+  const int = document.getElementById('interest').value;
+  if (!int) { showError('interest', 'Please select an option.'); valid = false; } else clearError('interest');
+
+  const msg = document.getElementById('message').value.trim();
+  if (!msg || msg.length < 10) { showError('message', msg ? 'Min 10 characters.' : 'Message is required.'); valid = false; } else clearError('message');
+
+  if (!document.getElementById('agreeTerms').checked) { showError('agree', 'You must agree to be contacted.'); valid = false; } else clearError('agree');
+
+  if (valid) {
+    contactForm.style.display = 'none';
+    formSuccess.style.display = 'block';
+  } else {
+    const first = contactForm.querySelector('.error-field');
+    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.focus(); }
+  }
+});
+
+function resetForm() {
+  contactForm.reset();
+  contactForm.style.display = 'block';
+  formSuccess.style.display = 'none';
+}
+
+/* ---- 9. PRICING TOGGLE ---- */
+const pricingToggle = document.getElementById('pricingToggle');
+if (pricingToggle) {
+  pricingToggle.addEventListener('change', () => {
+    const annual = pricingToggle.checked;
+    document.querySelectorAll('.amount').forEach(el => {
+      el.textContent = annual ? el.getAttribute('data-annual') : el.getAttribute('data-monthly');
+    });
+    document.querySelectorAll('.period').forEach(el => {
+      el.textContent = annual ? '/month (billed annually)' : '/month';
+    });
+    document.getElementById('monthlyLabel').classList.toggle('active-label', !annual);
+    document.getElementById('annualLabel').classList.toggle('active-label', annual);
+  });
+}
+
+/* ---- INIT ---- */
+document.addEventListener('DOMContentLoaded', () => {
+  triggerReveal();
+  initCarousel();
+  initCounters();
+});
+window.addEventListener('scroll', triggerReveal);
+  </script>
+</body>
+</html>
